@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-TW">
 
 <head>
@@ -15,7 +15,9 @@
 /* =========================
 RESET
 ========================= */
-
+.hide {
+    display: none;
+}
 *{
     margin:0;
     padding:0;
@@ -192,7 +194,33 @@ LOADING SCREEN
 /* =========================
 TOPBAR
 ========================= */
-
+:root {
+/* 基礎頁面色彩 */
+--main-bg: #1a1c20;
+/* 李星 E 技能（天雷破）色彩定義 */
+--bg-color: #121416;
+--skin: #fcd5cb;
+--blindfold-red: #bd2c3a;
+--blindfold-dark: #871e27;
+--leesinpants-blue: #2a4dbd;
+--leesinpants-dark: #182e75;
+--belt-red: #e63946;
+--wrap-tan: #ded2be;
+--wrap-shadow: #b3a794;
+--shock-gold: #ff9d00;
+--shock-orange: #ff5100;
+--shock-yellow: #fff2a3;
+--glow-bright: rgba(255, 128, 0, 0.7);
+}
+.leesinpants {
+    position: absolute;
+    top: 225px; left: 50px; width: 84px; height: 32px;
+    background: var(--leesinpants-blue); border: 3px solid #222;
+    border-radius: 0 0 8px 8px;
+    z-index: 4;
+    box-shadow: inset 0 -6px var(--leesinpants-dark);
+}
+.leesinpants::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: var(--belt-red); }
 .topbar{
     position:fixed;
     top:0;
@@ -323,6 +351,7 @@ HERO
         #d4af37
     );
 
+    background-clip:text;
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
 
@@ -544,9 +573,813 @@ RESPONSIVE
     .loadingBar{
         width:90%;
     }
-
+}
+.ekkoModal{
+    width:48%;
+    height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
 }
 
+.ekkoModal .shadow{
+    position:absolute;
+    bottom:20px;
+    width:120px;
+    height:15px;
+    background:rgba(0,0,0,0.15);
+    border-radius:50%;
+    animation:shadowPulse 1.4s infinite ease-in-out;
+}
+
+.ekkoModal .ekko{
+    position:relative;
+    width:200px;
+    height:260px;
+    transform-origin:bottom center;
+    animation:idleBounce 1.4s infinite ease-in-out;
+}
+
+.ekkoModal .hair-container{
+    position:absolute;
+    top:-20px;
+    left:15px;
+    width:160px;
+    height:100px;
+    z-index:4;
+}
+
+.ekkoModal .hair-spike{
+    position:absolute;
+    background:#eef1f6;
+    border:3px solid #333;
+    border-bottom:none;
+}
+
+.ekkoModal .spike-main{
+    top:-15px;
+    left:45px;
+    width:65px;
+    height:75px;
+    border-radius:50% 50% 0 0;
+    transform:rotate(5deg);
+    box-shadow:inset -8px 0 #cbd3e0;
+}
+
+.ekkoModal .spike-left-1{
+    top:10px;
+    left:15px;
+    width:45px;
+    height:60px;
+    border-radius:70% 30% 0 0;
+    transform:rotate(-25deg);
+}
+
+.ekkoModal .spike-left-2{
+    top:35px;
+    left:-2px;
+    width:35px;
+    height:45px;
+    border-radius:90% 10% 0 0;
+    transform:rotate(-50deg);
+}
+
+.ekkoModal .spike-right-1{
+    top:12px;
+    right:15px;
+    width:45px;
+    height:60px;
+    border-radius:30% 70% 0 0;
+    transform:rotate(25deg);
+    box-shadow:inset -6px 0 #cbd3e0;
+}
+
+.ekkoModal .spike-right-2{
+    top:35px;
+    right:-2px;
+    width:35px;
+    height:45px;
+    border-radius:10% 90% 0 0;
+    transform:rotate(50deg);
+    box-shadow:inset -4px 0 #cbd3e0;
+}
+
+.ekkoModal .face{
+    position:absolute;
+    top:55px;
+    left:20px;
+    width:150px;
+    height:120px;
+    background:#fcd5cb;
+    border:3px solid #333;
+    border-radius:75px 75px 65px 65px;
+    z-index:5;
+    overflow:hidden;
+}
+
+.ekkoModal .eye{
+    position:absolute;
+    top:55px;
+    width:18px;
+    height:14px;
+    background:#333;
+    border-radius:50% 50% 35% 35%;
+}
+.ekkoModal .eye.left{ left:32px; transform:rotate(5deg); }
+.ekkoModal .eye.right{ right:32px; transform:rotate(-5deg); }
+
+.ekkoModal .face-tattoo{
+    position:absolute;
+    top:45px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:18px solid transparent;
+    border-right:18px solid transparent;
+    border-top:15px solid #fff;
+    border-bottom:15px solid #fff;
+    opacity:0.95;
+    z-index:6;
+}
+
+.ekkoModal .face-tattoo::after{
+    content:'';
+    position:absolute;
+    top:-2px;
+    left:-2px;
+    width:4px;
+    height:4px;
+    background:#fff;
+}
+
+.ekkoModal .eyebrow{
+    position:absolute;
+    top:42px;
+    width:10px;
+    height:6px;
+    background:#333;
+    border-radius:3px;
+}
+.ekkoModal .eyebrow.left{ left:30px; transform:rotate(15deg); }
+.ekkoModal .eyebrow.right{ right:30px; transform:rotate(-15deg); }
+
+.ekkoModal .blush{
+    position:absolute;
+    top:72px;
+    width:16px;
+    height:8px;
+    background:#ff9e9e;
+    border-radius:50%;
+    opacity:0.6;
+}
+.ekkoModal .blush.left{ left:18px; }
+.ekkoModal .blush.right{ right:18px; }
+
+.ekkoModal .mouth{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    width:18px;
+    height:8px;
+    border-bottom:3px solid #333;
+    border-radius:0 0 50% 50%;
+}
+
+.ekkoModal .ear{
+    position:absolute;
+    top:105px;
+    width:18px;
+    height:22px;
+    background:#fcd5cb;
+    border:3px solid #333;
+    border-radius:50%;
+    z-index:4;
+}
+.ekkoModal .ear.left{ left:8px; transform:rotate(-10deg); }
+.ekkoModal .ear.right{ right:8px; transform:rotate(10deg); }
+
+.ekkoModal .scarf{
+    position:absolute;
+    top:155px;
+    left:32px;
+    width:125px;
+    height:32px;
+    background:#bd2c3a;
+    border:3px solid #333;
+    border-radius:16px;
+    z-index:7;
+    box-shadow:inset 0 -5px #911e28;
+}
+
+.ekkoModal .body{
+    position:absolute;
+    top:175px;
+    left:55px;
+    width:78px;
+    height:45px;
+    background:#444;
+    border:3px solid #333;
+    z-index:3;
+}
+
+.ekkoModal .pants{
+    position:absolute;
+    top:205px;
+    left:45px;
+    width:96px;
+    height:35px;
+    background:#485c33;
+    border:3px solid #333;
+    border-radius:5px 5px 12px 12px;
+    z-index:4;
+    box-shadow:inset 0 -6px #2c3a1e;
+}
+
+.ekkoModal .leg{
+    position:absolute;
+    top:238px;
+    width:20px;
+    height:18px;
+    background:#333;
+    border-radius:0 0 4px 4px;
+    z-index:2;
+}
+.ekkoModal .leg.left{ left:58px; }
+.ekkoModal .leg.right{ right:68px; }
+
+.ekkoModal .weapon-container{
+    position:absolute;
+    top:125px;
+    left:-15px;
+    width:130px;
+    height:80px;
+    z-index:10;
+    transform:rotate(-22deg);
+    animation:weaponGlow 0.7s infinite alternate ease-in-out;
+}
+
+.ekkoModal .weapon-blade{
+    position:absolute;
+    top:20px;
+    left:10px;
+    width:95px;
+    height:30px;
+    background:#00ffcc;
+    border:3px solid #333;
+    border-radius:6px;
+    box-shadow:0 0 15px rgba(0,255,204,0.6), inset 0 0 8px #fff;
+}
+
+.ekkoModal .weapon-blade::after{
+    content:'';
+    position:absolute;
+    top:5px;
+    left:15px;
+    width:40px;
+    height:14px;
+    border:2px solid #333;
+    border-radius:3px;
+    background:rgba(255,255,255,0.3);
+}
+
+.ekkoModal .weapon-hilt{
+    position:absolute;
+    top:15px;
+    right:5px;
+    width:32px;
+    height:40px;
+    background:#2a3d45;
+    border:3px solid #333;
+    border-radius:50%;
+}
+
+.ekkoModal .weapon-hilt::after{
+    content:'';
+    position:absolute;
+    top:7px;
+    left:7px;
+    width:12px;
+    height:12px;
+    background:#00ffcc;
+    border-radius:50%;
+}
+
+.ekkoModal .time-ring{
+    position:absolute;
+    top:-20px;
+    left:-35px;
+    width:250px;
+    height:90px;
+    border:2px dashed rgba(0,255,204,0.6);
+    border-radius:50%;
+    transform:rotate(-15deg);
+    z-index:8;
+    pointer-events:none;
+    animation:ringRotate 4s infinite linear;
+}
+
+@keyframes idleBounce {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-5px) scaleY(1.02); }
+}
+
+@keyframes shadowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(0.9); opacity: 0.08; }
+}
+
+@keyframes weaponGlow {
+    0% { transform: rotate(-22deg) translateY(0); filter: drop-shadow(0 0 2px rgba(0,255,204,0.6)); }
+    100% { transform: rotate(-20deg) translateY(-3px); filter: drop-shadow(0 0 12px rgba(0,255,204,0.6)); }
+}
+
+@keyframes ringRotate {
+    0% { transform: rotate(-15deg) scale(1); opacity: 0.4; }
+    50% { transform: rotate(-15deg) scale(1.03); opacity: 0.8; }
+    100% { transform: rotate(-15deg) scale(1); opacity: 0.4; }
+}
+
+.ekkoModal .chronobreak {
+    animation:teleport 0.3s ease-out !important;
+}
+
+@keyframes teleport {
+    0% { transform: scale(1) cubic-bezier(0.1, 1, 0.1, 1); filter: invert(0); opacity: 1; }
+    30% { transform: scale(1.4) translate(-30px, -20px); filter: invert(1) hue-rotate(180deg); opacity: 0.5; }
+    70% { transform: scale(0.8) translate(15px, 10px); opacity: 0.8; }
+    100% { transform: scale(1) translate(0, 0); filter: invert(0); opacity: 1; }
+}
+
+.modalVisual{
+    width:100%;
+    min-height:620px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.modal{
+    width:92%;
+    max-width:1080px;
+    min-height:620px;
+    background:#071018;
+    border:1px solid rgba(212,175,55,.12);
+    padding:18px;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.ekkoModal{
+    --skin: #fcd5cb;
+    --hair-color: #eef1f6;
+    --hair-shadow: #cbd3e0;
+    --scarf-red: #bd2c3a;
+    --pants-green: #485c33;
+    --pants-dark: #2c3a1e;
+    --neon-cyan: #00ffcc;
+    --neon-glow: rgba(0, 255, 204, 0.6);
+    --weapon-base: #2a3d45;
+    --core-color: #ffffff;
+    --energy-cyan: #5ef2e4;
+    --energy-blue: #3a7bd5;
+    --glow-bright: rgba(94, 242, 228, 0.8);
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:500px;
+    height:500px;
+    max-width:100%;
+    max-height:100%;
+    transform:translate(-50%, -50%);
+    cursor:grab;
+    touch-action:none;
+}
+
+.ekkoModal.dragging{
+    cursor:grabbing;
+}
+
+
+.stage {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ekkoModal .character-container{
+    position: absolute;
+    width: 320px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.ekkoModal .char-appear{
+    animation: ekkoSpawn 1.2s forwards cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.ekkoModal .ult-fx-layer{
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ekkoModal .ult-active .energy-sphere{
+
+    animation: sphereBlast 0.8s cubic-bezier(0.1, 0.8, 0.15, 1) forwards;
+}
+
+.ekkoModal .ult-active .shockwave{
+    animation: waveExpand 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+}
+
+.ekkoModal .energy-sphere{
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, var(--core-color) 0%, var(--energy-cyan) 40%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.ekkoModal .shockwave{
+    position: absolute;
+    border: 4px solid var(--energy-cyan);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94, 242, 228, 0.1) 0%, transparent 80%);
+    opacity: 0;
+    transform: scale(0);
+    box-shadow: 0 0 30px var(--glow-bright), inset 0 0 20px var(--energy-blue);
+}
+
+.ekkoModal .digit-cube{
+    position: absolute;
+    border: 2px solid var(--energy-cyan);
+    background: rgba(94, 242, 228, 0.25);
+    box-shadow: 0 0 12px var(--glow-bright);
+    pointer-events: none;
+    opacity: 1;
+    transform-style: preserve-3d;
+}
+
+@keyframes ekkoSpawn {
+    0% { opacity: 0; transform: scale(0.5) translateY(30px); filter: brightness(2) cubic-bezier(0.1, 1, 0.1, 1); }
+    4% { opacity: 1; transform: scale(1.05) translateY(-5px); filter: brightness(1.5); }
+    8% { transform: scale(1) translateY(0); filter: brightness(1); }
+    85% { opacity: 1; transform: scale(1) translateY(0); filter: invert(0); }
+    92% { opacity: 0.4; transform: scale(1.2) translate(-20px, -10px); filter: invert(1) hue-rotate(180deg); }
+    100% { opacity: 0; transform: scale(0.3) translateY(-40px); filter: invert(1); }
+}
+
+/* 2. 艾克常態呼吸 */
+@keyframes idleBounce {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-5px) scaleY(1.02); }
+}
+
+/* 3. 影子縮放 */
+@keyframes shadowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(0.9); opacity: 0.08; }
+}
+
+/* 4. 武器流光 */
+@keyframes weaponGlow {
+    0% { transform: rotate(-22deg) translateY(0); filter: drop-shadow(0 0 2px var(--neon-cyan)); }
+    100% { transform: rotate(-20deg) translateY(-3px); filter: drop-shadow(0 0 12px var(--neon-cyan)); }
+}
+
+/* 5. 時間軌跡環繞 */
+@keyframes ringRotate {
+    0% { transform: rotate(-15deg) scale(1); opacity: 0.4; }
+    50% { transform: rotate(-15deg) scale(1.03); opacity: 0.8; }
+    100% { transform: rotate(-15deg) scale(1); opacity: 0.4; }
+}
+
+/* 6. 特效核心球體爆破 */
+@keyframes sphereBlast {
+    0% { width: 10px; height: 10px; opacity: 1; filter: blur(0px); box-shadow: 0 0 10px var(--energy-cyan); }
+    30% { opacity: 0.9; filter: blur(2px); box-shadow: 0 0 50px var(--energy-cyan), 0 0 100px var(--energy-blue); }
+    70% { width: 420px; height: 420px; opacity: 0.4; filter: blur(8px); }
+    100% { width: 480px; height: 480px; opacity: 0; filter: blur(20px); }
+}
+
+/* 7. 特效地面波紋擴散 */
+@keyframes waveExpand {
+    0% { width: 50px; height: 50px; transform: scale(0.1) rotateX(60deg); opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { width: 520px; height: 520px; transform: scale(1) rotateX(60deg); opacity: 0; border-width: 1px; }
+}
+
+/* =========================
+MODAL (Champion Details)
+========================= */
+
+#modalOverlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.7);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease,visibility .25s;
+    z-index:2000;
+}
+
+#modalOverlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal{
+    width:92%;
+    height:60%;
+    background:#071018;
+    border:1px solid rgba(212,175,55,.12);
+    padding:18px;
+    border-radius:12px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+    position:relative;
+}
+
+
+
+
+.modalClose{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:2100;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff;
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+/* 啟用彈出視窗 */
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-overlay.active {
+        transform: scale(1);
+    }
+/* leeSinModal */
+.e-skill-fx-layer {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+.ground-impact {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background: radial-gradient(ellipse, #ffffff 0%, var(--shock-yellow) 40%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+}
+.fx-active .ground-impact { animation: impactFlash 0.6s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
+.blast-ring {
+    position: absolute;
+    border: 6px solid var(--shock-gold);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 81, 0, 0.15) 0%, transparent 75%);
+    opacity: 0;
+    transform: scale(0);
+    box-shadow: 0 0 35px var(--glow-bright), inset 0 0 25px var(--shock-orange);
+}
+.fx-active .blast-ring { animation: ringExpand 0.7s cubic-bezier(0.05, 0.75, 0.1, 1) forwards; }
+
+.lee-sin {
+    position: absolute;
+    bottom: 40px;
+    width: 200px;
+    height: 260px;
+    animation: idleBounce 1.2s infinite ease-in-out;
+    transform-origin: bottom center;
+}
+.blindfold-container {
+    position: absolute;
+    top: 48px;
+    left: 10px;
+    width: 165px;
+    height: 60px;
+    z-index: 6;
+}
+
+.blindfold-main {
+    position: absolute;
+    width: 154px;
+    height: 50px;
+    background: var(--blindfold-red);
+    border: 3px solid #222;
+    border-radius: 6px;
+    box-shadow: inset 0 -6px var(--blindfold-dark);
+    transform: rotate(-2deg);
+}
+
+.blindfold-line {
+    position: absolute;
+    background: var(--blindfold-dark);
+    height: 3px;
+    border-radius: 2px;
+}
+.blindfold-line.l1 { top: 12px; left: 10px; width: 130px; transform: rotate(1deg); }
+.blindfold-line.l2 { top: 26px; left: 15px; width: 120px; transform: rotate(-1deg); }
+
+.blindfold-tail-1 {
+    position: absolute;
+    right: -30px;
+    top: -5px;
+    width: 60px;
+    height: 50px;
+    border: 3px solid #222;
+    border-left: none;
+    border-radius: 0 40px 40px 0;
+    background: var(--blindfold-red);
+    transform: rotate(15deg);
+    z-index: -1;
+    transform-origin: left center;
+    animation: tailWave 2s infinite ease-in-out;
+}
+
+.blindfold-tail-2 {
+    position: absolute;
+    right: -45px;
+    top: 20px;
+    width: 75px;
+    height: 40px;
+    border: 3px solid #222;
+    border-left: none;
+    border-radius: 0 30px 50px 0;
+    background: var(--blindfold-dark);
+    transform: rotate(35deg);
+    z-index: -2;
+    transform-origin: left center;
+    animation: tailWave 1.6s infinite ease-in-out reverse;
+}
+.leesin-face {
+    position: absolute;
+    top: 55px;
+    left: 18px;
+    width: 148px;
+    height: 115px;
+    background: var(--skin);
+    border: 3px solid #222;
+    border-radius: 70px 70px 65px 65px;
+    z-index: 5;
+}
+.leesin-mouth {
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    width: 16px; height: 6px;
+    border-top: 3px solid #222;
+    border-radius: 50% 50% 0 0;
+}
+.torso {
+    position: absolute;
+    top: 168px; left: 56px; width: 72px; height: 48px;
+    background: var(--skin); border: 3px solid #222;
+    border-bottom: none;
+    z-index: 3;
+}
+.belt {
+    position: absolute;
+    top: 213px; left: 48px; width: 88px; height: 12px;
+    background: var(--belt-red); border: 3px solid #222;
+    border-radius: 4px; z-index: 5;
+    }
+.belt-buckle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 16px; height: 10px; background: #222; border-radius: 2px; }
+.abs-line {
+    position: absolute;
+    background: #222;
+    border-radius: 2px;
+}
+.abs-line.chest { top: 12px; left: 15px; width: 42px; height: 3px; }
+.abs-line.mid { top: 12px; left: 50%; transform: translateX(-50%); width: 3px; height: 32px; }
+.abs-line.v1 { top: 22px; left: 20px; width: 12px; height: 3px; }
+.abs-line.v2 { top: 22px; right: 20px; width: 12px; height: 3px; }
+.abs-line.v3 { top: 32px; left: 22px; width: 10px; height: 3px; }
+.abs-line.v4 { top: 32px; right: 22px; width: 10px; height: 3px; }
+.stage-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    position: absolute;
+    left: 68%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    /* 可選：讓它有遊戲感 */
+    filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.3));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.fist-arm {
+    position: absolute;
+    top: 168px;
+    width: 32px;
+    height: 40px;
+    background: var(--wrap-tan);
+    border: 3px solid #222;
+    border-radius: 10px;
+    z-index: 4;
+    box-shadow: inset -4px -4px var(--wrap-shadow);
+}
+.fist-arm::before { content: ''; position: absolute; top: 12px; left: 0; width: 100%; height: 3px; background: #222; }
+.fist-arm::after { content: ''; position: absolute; top: 24px; left: 0; width: 100%; height: 3px; background: #222; }
+.fist-arm.left { left: 28px; transform: rotate(-10deg); animation: armPulseLeft 1.2s infinite ease-in-out; }
+.fist-arm.right { right: 28px; transform: rotate(10deg); animation: armPulseRight 1.2s infinite ease-in-out; }
+.legleesin {
+    position: absolute;
+    top: 254px; width: 22px; height: 20px;
+    background: var(--wrap-tan); border: 3px solid #222; border-radius: 0 0 4px 4px;
+    z-index: 2;
+    box-shadow: inset -3px -3px var(--wrap-shadow);
+}
+.legleesin::after { content: ''; position: absolute; top: 7px; left: 0; width: 100%; height: 3px; background: #222; }
+.legleesin.left { left: 58px; }
+.legleesin.right { right: 58px; }
+.screen-shake {
+    animation: cameraShake 0.4s ease-out forwards;
+}
+@keyframes tailWave {
+    0%, 100% { transform: rotate(15deg) scaleY(1); }
+    50% { transform: rotate(22deg) scaleY(0.95); }
+}
+@keyframes armPulseRight {
+    0%, 100% { transform: rotate(10deg) translateY(0); }
+    50% { transform: rotate(13deg) translateY(-2px); }
+}
+@keyframes ringExpand {
+    0% { width: 40px; height: 40px; transform: scale(0.1) rotateX(60deg); opacity: 1; border-width: 8px; }
+    40% { opacity: 0.9; }
+    100% { width: 480px; height: 480px; transform: scale(1) rotateX(60deg); opacity: 0; border-width: 1px; }
+}
+@keyframes impactFlash {
+    0% { transform: scale(0.2) rotateX(60deg); opacity: 1; filter: brightness(2); }
+    30% { transform: scale(2.5) rotateX(60deg); opacity: 0.9; filter: blur(1px); }
+    100% { transform: scale(5) rotateX(60deg); opacity: 0; filter: blur(8px); }
+}
+@keyframes cameraShake {
+    0% { transform: translate(0, 0) scale(1); }
+    10% { transform: translate(-4px, 5px) scale(1.01); }
+    30% { transform: translate(4px, -4px) scale(1); }
+    50% { transform: translate(-2px, 2px); }
+    70% { transform: translate(2px, -1px); }
+    100% { transform: translate(0, 0); }
+}
+@keyframes armPulseLeft {
+    0%, 100% { transform: rotate(-10deg) translateY(0); }
+    50% { transform: rotate(-7deg) translateY(-2px); }
+}
 </style>
 
 </head>
@@ -643,7 +1476,8 @@ CHAMPIONS
 
     <div class="championGrid">
 
-        <div class="championCard">
+
+        <div class="championCard" data-visual="ekko">
 
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRErwxIAs-Ky69F-km40Gx-YMSmw4q0UeHXCw&s">
 
@@ -665,17 +1499,14 @@ CHAMPIONS
 
         </div>
 
-        <div class="championCard">
-
-            <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Malphite_0.jpg">
-
-            <div class="championInfo">
-                <h3>坦克角色</h3>
-                <p>高坦度前排英雄</p>
-            </div>
-
+    <div class="championCard" id="malphiteCard" data-visual="leeSinModal">
+        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Malphite_0.jpg" alt="Malphite">
+        <div class="championInfo">
+            <h3>鬥士</h3>
+            <p>高爆發前排英雄</p>
         </div>
-
+    </div>
+    
     </div>
 
 </section>
@@ -751,6 +1582,106 @@ MISSIONS
 
 </section>
 
+<!-- Champion detail modal -->
+<div id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+        <button class="modalClose" id="modalClose">關閉</button>
+        <div id="modalVisual" class="modalVisual" aria-hidden="true"></div>
+    </div>
+</div>
+<template id="leeSinModal" >
+    <div class="modal-content">
+        <div class="stage">
+            <img src="image.png" alt="Champion Image" class="stage-img">
+                <div class="e-skill-fx-layer" id="eSkillLayer">
+                    <div class="ground-impact"></div>
+                    <div class="blast-ring"></div>
+                </div>
+
+                <div  id="leeSinContainer">
+                    <div class="shadow"></div>
+
+
+                    <div class="lee-sin">
+                        <div class="blindfold-container">
+                            <div class="blindfold-main">
+                                <div class="blindfold-line l1"></div>
+                                <div class="blindfold-line l2"></div>
+                            </div>
+                            <div class="blindfold-tail-1"></div>
+                            <div class="blindfold-tail-2"></div>
+                        </div>
+                        <div class="leesin-face">
+                            <div class="blush left"></div>
+                            <div class="blush right"></div>
+                            <div class="leesin-mouth"></div>
+                        </div>
+
+                        <div class="torso">
+                            <div class="abs-line chest"></div>
+                            <div class="abs-line mid"></div>
+                            <div class="abs-line v1"></div>
+                            <div class="abs-line v2"></div>
+                            <div class="abs-line v3"></div>
+                            <div class="abs-line v4"></div>
+                        </div>
+                        
+                        <div class="fist-arm left"></div>
+                        <div class="fist-arm right"></div>
+
+                        <div class="belt"><div class="belt-buckle"></div></div>
+                        <div class="leesinpants"></div>
+                        <div class="legleesin left"></div>
+                        <div class="legleesin right"></div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</template>
+<!-- ekko toy template copied from user-provided design -->
+<template id="ekkoTpl">
+    <div class="ekkoModal">
+        <div class="stage">
+            <div class="ult-fx-layer" id="ultLayer">
+                <div class="energy-sphere"></div>
+                <div class="shockwave"></div>
+            </div>
+            <div class="character-container" id="ekkoContainer">
+                <div class="shadow"></div>
+                <div class="time-ring"></div>
+                <div class="ekko">
+                    <div class="hair-container">
+                        <div class="hair-spike spike-main"></div>
+                        <div class="hair-spike spike-left-1"></div>
+                        <div class="hair-spike spike-left-2"></div>
+                        <div class="hair-spike spike-right-1"></div>
+                        <div class="hair-spike spike-right-2"></div>
+                    </div>
+                    <div class="face">
+                        <div class="face-tattoo"></div>
+                        <div class="eyebrow left"></div>
+                        <div class="eyebrow right"></div>
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="blush left"></div>
+                        <div class="blush right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                    <div class="scarf"></div>
+                    <div class="weapon-container">
+                        <div class="weapon-blade"></div>
+                        <div class="weapon-hilt"></div>
+                    </div>
+                    <div class="body"></div>
+                    <div class="pants"></div>
+                    <div class="leg left"></div>
+                    <div class="leg right"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
 <script>
 
 /* =========================
@@ -812,6 +1743,339 @@ enterBtn.addEventListener("click",()=>{
 
 })
 
+
+/* =========================
+CHAMPION CARD MODAL HANDLERS
+========================= */
+
+const championCards = document.querySelectorAll('.championCard')
+const modalOverlay = document.getElementById('modalOverlay')
+const modalVisual = document.getElementById('modalVisual')
+const modalClose = document.getElementById('modalClose')
+const leeSinTpl = document.getElementById('leeSinModal')
+const ekkoTpl = document.getElementById('ekkoTpl')
+let leeSinInterval = null
+const dragState = {
+    active: false,
+    target: null,
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0
+}
+
+let ekkoCycleId = null
+
+function setEkkoPositionToCenter(target){
+    const parentRect = modalVisual.getBoundingClientRect()
+    const targetRect = target.getBoundingClientRect()
+    const left = (parentRect.width - targetRect.width) / 2
+    const top = (parentRect.height - targetRect.height) / 2
+
+    target.style.position = 'absolute'
+    target.style.left = `${Math.max(0, left)}px`
+    target.style.top = `${Math.max(0, top)}px`
+    target.style.transform = 'none'
+    target.style.cursor = 'grab'
+    target.style.touchAction = 'none'
+}
+
+function clamp(value, min, max){
+    return Math.min(Math.max(value, min), max)
+}
+
+function onPointerMove(event){
+    if(!dragState.active || !dragState.target) return
+
+    const dx = event.clientX - dragState.startX
+    const dy = event.clientY - dragState.startY
+    const parentRect = modalVisual.getBoundingClientRect()
+    const targetRect = dragState.target.getBoundingClientRect()
+
+    const minLeft = 0
+    const maxLeft = parentRect.width - targetRect.width
+    const minTop = 0
+    const maxTop = parentRect.height - targetRect.height
+
+    const newLeft = clamp(dragState.origX + dx, minLeft, maxLeft)
+    const newTop = clamp(dragState.origY + dy, minTop, maxTop)
+
+    dragState.target.style.left = `${newLeft}px`
+    dragState.target.style.top = `${newTop}px`
+}
+
+function onPointerUp(){
+    if(!dragState.active || !dragState.target) return
+    dragState.active = false
+    dragState.target.classList.remove('dragging')
+    dragState.target = null
+}
+
+function attachEkkoDrag(target){
+    target.addEventListener('pointerdown', event => {
+        event.preventDefault()
+        dragState.active = true
+        dragState.target = target
+        dragState.startX = event.clientX
+        dragState.startY = event.clientY
+        dragState.origX = parseFloat(target.style.left) || 0
+        dragState.origY = parseFloat(target.style.top) || 0
+        target.classList.add('dragging')
+    })
+}
+
+function stopEkkoCycle(){
+    if(ekkoCycleId){
+        clearInterval(ekkoCycleId)
+        ekkoCycleId = null
+    }
+}
+
+function startEkkoCycle(ekkoModal){
+    stopEkkoCycle()
+    if(!ekkoModal) return
+    playChronobreakCycle(ekkoModal)
+    ekkoCycleId = setInterval(() => playChronobreakCycle(ekkoModal), 4000)
+}
+
+ function playChronobreakCycle(ekkoModal){
+            ultLayer.classList.add('ult-active');
+
+            createCubeParticles(30);
+            setTimeout(() => {
+                ekkoContainer.classList.add('char-appear');
+            }, 50);
+
+            setTimeout(() => {
+                ultLayer.classList.remove('ult-active');
+                const cubes = ultLayer.querySelectorAll('.digit-cube');
+                cubes.forEach(c => c.remove());
+            }, 800);
+            
+            setTimeout(() => {
+                ekkoContainer.classList.remove('char-appear');
+            }, 3800);
+        }
+
+
+function createCubeParticles(container, count) {
+    const colors = ['#5ef2e4', '#3a7bd5', '#ffffff']
+
+    for (let i = 0; i < count; i++) {
+        const cube = document.createElement('div')
+        cube.className = 'digit-cube'
+
+        const size = Math.floor(Math.random() * 16) + 10
+        cube.style.width = size + 'px'
+        cube.style.height = size + 'px'
+        cube.style.left = '240px'
+        cube.style.top = '240px'
+
+        const randomColor = colors[Math.floor(Math.random() * colors.length)]
+        cube.style.borderColor = randomColor
+        cube.style.background = `rgba(${hexToRgb(randomColor)}, ${Math.random() * 0.3 + 0.1})`
+
+        container.appendChild(cube)
+
+        const angle = Math.random() * Math.PI * 2
+        const speed = Math.random() * 160 + 90
+        const targetX = Math.cos(angle) * speed
+        const targetY = Math.sin(angle) * speed
+        const targetZ = (Math.random() - 0.5) * 250
+
+        const rotX = Math.random() * 360
+        const rotY = Math.random() * 360
+
+        cube.animate([
+            { transform: 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1)', opacity: 1 },
+            { transform: `translate3d(${targetX}px, ${targetY}px, ${targetZ}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(0.4)`, opacity: 0 }
+        ], {
+            duration: Math.floor(Math.random() * 300) + 500,
+            easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)',
+            fill: 'forwards'
+        })
+    }
+}
+
+function hexToRgb(hex) {
+    if (hex === '#ffffff') return '255, 255, 255'
+    if (hex === '#5ef2e4') return '94, 242, 228'
+    if (hex === '#3a7bd5') return '58, 123, 213'
+    return '94, 242, 228'
+}
+
+document.addEventListener('pointermove', onPointerMove)
+document.addEventListener('pointerup', onPointerUp)
+
+function openModal(imgSrc, visual, title){
+    // render visual: either an <img> or a cloned template
+    modalVisual.innerHTML = ''
+    if(visual === 'ekko'){
+        const clone = ekkoTpl.content.cloneNode(true)
+        modalVisual.appendChild(clone)
+        const ekkoModal = modalVisual.querySelector('.ekkoModal')
+        console.log('Ekko modal element after cloning:', modalVisual)
+        if(ekkoModal){
+            setEkkoPositionToCenter(ekkoModal)
+            attachEkkoDrag(ekkoModal)
+            startEkkoCycle(ekkoModal)
+        }
+        modalVisual.setAttribute('aria-hidden','false')
+    } 
+    if(visual === 'leeSinModal'){
+        const clone = leeSinTpl.content.cloneNode(true)
+        modalVisual.appendChild(clone)
+        const leeSinModal = modalVisual.querySelector('.modal-content')
+        console.log('Lee Sin modal element after cloning:', modalVisual)
+        if(leeSinModal){
+            console.log('Lee Sin modal element:', leeSinModal)
+            setLeeSinPositionToCenter(leeSinModal)
+            attachLeeSinDrag(leeSinModal)
+            startLeeSinCycle(leeSinModal)
+        }
+        modalVisual.setAttribute('aria-hidden','false')
+        console.log('Lee Sin modal opened with visual:', modalVisual)
+    }
+    
+    modalOverlay.classList.add('show')
+    document.body.style.overflow = 'hidden'
+}
+function setLeeSinPositionToCenter(target){
+    const parentRect = modalVisual.getBoundingClientRect()
+    const targetRect = target.getBoundingClientRect()
+    const left = (parentRect.width - targetRect.width) / 2
+    const top = (parentRect.height - targetRect.height) / 2
+    target.style.position = 'absolute'
+    target.style.left = `${Math.max(0, left)}px`
+    target.style.top = `${Math.max(0, top)}px`
+    target.style.transform = 'none'
+}
+function closeModal(){
+    stopEkkoCycle()
+    const ekkoModal = modalVisual.querySelector('.ekkoModal')
+    if(ekkoModal){
+        const ultLayer = ekkoModal.querySelector('.ult-fx-layer')
+        const characterContainer = ekkoModal.querySelector('.character-container')
+        ultLayer?.classList.remove('ult-active')
+        ultLayer?.querySelectorAll('.digit-cube').forEach(cube => cube.remove())
+        characterContainer?.classList.remove('char-appear')
+    }
+    modalOverlay.classList.remove('show')
+    modalVisual.innerHTML = ''
+    document.body.style.overflow = ''
+}
+function attachLeeSinDrag(target){
+    target.addEventListener('pointerdown', event => {
+        event.preventDefault()
+        dragState.active = true
+        dragState.target = target
+        dragState.startX = event.clientX
+        dragState.startY = event.clientY
+        dragState.origX = parseFloat(target.style.left) || 0
+        dragState.origY = parseFloat(target.style.top) || 0
+        target.classList.add('dragging')
+    })
+}
+championCards.forEach(card=>{
+    card.addEventListener('click',()=>{
+        const img = card.querySelector('img')?.src || ''
+        const visual = card.dataset.visual || ''
+        const title = card.querySelector('h3')?.innerText || 'champion image'
+        console.log('Opening modal for:', title, 'with visual:', visual)
+        openModal(img, visual, title)
+    })
+})
+
+modalClose.addEventListener('click',closeModal)
+
+modalOverlay.addEventListener('click', (e)=>{
+    if(e.target === modalOverlay) closeModal()
+})
+function stopLeeSinCycle(){
+    clearInterval(leeSinInterval)
+}
+function startLeeSinCycle(leeSinModal){
+    console.log('Starting Lee Sin E skill cycle for modal:', leeSinModal)
+    stopLeeSinCycle()
+     if(!leeSinModal) return
+    castTempestBlast()
+
+    leeSinInterval = setInterval(() => {
+        castTempestBlast()
+    }, 1800)
+}
+
+       
+        // 定義天雷破（E技能）無限衝擊波的核心循環邏輯
+        function castTempestBlast() {
+            const eSkillLayer = document.getElementById('eSkillLayer');
+            const leeSinContainer = document.getElementById('leeSinContainer');
+            console.log('E skill layer:', eSkillLayer, 'Lee Sin container:', leeSinContainer);
+            console.log('Casting Tempest Blast - E skill triggered');
+            // 1. 【烈地猛擊】：活化中央爆破圈與強光金黃色特效
+            
+            eSkillLayer.classList.add('fx-active');
+            
+            // 2. 【畫面震顫】：賦予整個人物舞台一層猛烈撼動效果
+            leeSinContainer.classList.add('screen-shake');
+
+            // 3. 【神聖碎石】：同步朝圓周噴發 25 塊被神聖氣流逼出的碎石粒子
+            spawnDebrisParticles(eSkillLayer, 25);
+
+            // 4. 【特效與震動清除】：在爆炸與震波消散後（0.7秒），移除動畫類別，準備下一輪轟炸
+            setTimeout(() => {
+                document.querySelector('.stage-img').classList.add('hide');
+                eSkillLayer.classList.remove('fx-active');
+                leeSinContainer.classList.remove('screen-shake');
+   
+                // 清理所有過期碎屑
+                const rocks = eSkillLayer.querySelectorAll('.debris-rock');
+                rocks.forEach(r => r.remove());
+            }, 700);
+            document.querySelector('.stage-img').classList.remove('hide');
+        }
+
+        function spawnDebrisParticles(eSkillLayer, count) {
+
+    const rect = eSkillLayer.getBoundingClientRect();
+    const originX = rect.width / 2;
+    const originY = rect.height / 2;
+
+    for (let i = 0; i < count; i++) {
+        const rock = document.createElement('div');
+        rock.className = 'debris-rock';
+
+        const width = Math.random() * 12 + 6;
+        const height = Math.random() * 8 + 5;
+
+        rock.style.width = width + 'px';
+        rock.style.height = height + 'px';
+
+        // ✅ 改成中心點
+        rock.style.left = originX + 'px';
+        rock.style.top = originY + 'px';
+        
+        eSkillLayer.appendChild(rock);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 140 + 70;
+
+        const targetX = Math.cos(angle) * distance;
+        const targetY = Math.sin(angle) * distance;
+
+        rock.animate([
+            { transform: 'translate(0,0)', opacity: 1 },
+            { transform: `translate(${targetX}px, ${targetY}px) scale(0.3)`, opacity: 0 }
+        ], {
+            duration: 500 + Math.random() * 200,
+            easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)',
+            fill: 'forwards'
+        });
+    }
+}
+
+        
+        
 </script>
 
 </body>
