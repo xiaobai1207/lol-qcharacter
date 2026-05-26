@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEON LEGENDS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Microsoft JhengHei";
+    overflow-x:hidden;
+    background:#000;
+    color:white;
+    position:relative;
+}
+
+/* =========================
+模糊戰場背景
+========================= */
+
+body::before{
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(
+       rgba(0,0,0,.45),
+        rgba(0,0,0,.82)
+    ), 
+    url("background.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    filter:
+    blur(10px)
+    brightness(.45);
+
+    transform:scale(1.1);
+
+    z-index:-3;
+}
+
+body::after{
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background:
+    url("background.png");
+
+    z-index:-2;
+}
+
+/* =========================
+LOADING SCREEN
+========================= */
+
+#loadingScreen{
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at center,#09131f,#000);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    z-index:99999;
+
+    transition:1s;
+}
+
+.loadingLogo{
+    font-size:58px;
+    font-family:'Cinzel',serif;
+    color:#d4af37;
+
+    letter-spacing:5px;
+
+    margin-bottom:40px;
+
+    text-shadow:
+    0 0 20px rgba(212,175,55,.5);
+}
+
+.loadingBar{
+    width:420px;
+    height:16px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(212,175,55,.35);
+
+    margin-bottom:20px;
+}
+
+.loadingFill{
+    width:0%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #8f6b1d,
+        #d4af37,
+        #fff2a8
+    );
+
+    box-shadow:
+    0 0 25px rgba(212,175,55,.7);
+
+    transition:.2s;
+}
+
+.loadingText{
+    color:#ccc;
+    letter-spacing:3px;
+    margin-bottom:35px;
+}
+
+.enterBtn{
+    padding:16px 55px;
+
+    border:none;
+
+    font-size:18px;
+    font-weight:bold;
+
+    background:
+    linear-gradient(
+        135deg,
+        #d4af37,
+        #f8e48a
+    );
+
+    color:black;
+
+    cursor:pointer;
+
+    border-radius:10px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:translateY(20px);
+
+    transition:.5s;
+}
+
+.enterBtn.show{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.enterBtn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+TOPBAR
+========================= */
+
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+
+    padding:22px 60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,.4);
+
+    backdrop-filter:blur(10px);
+
+    border-bottom:
+    1px solid rgba(212,175,55,.18);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    color:#d4af37;
+    font-family:'Cinzel',serif;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+.playBtn{
+    padding:13px 32px;
+
+    border:none;
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #d4af37,
+        #f5e17c
+    );
+
+    color:black;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.playBtn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+    height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    padding-left:8%;
+
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.25),
+        transparent
+    );
+}
+
+.heroContent{
+    position:relative;
+    z-index:5;
+    max-width:650px;
+}
+
+.subtitle{
+    color:#d4af37;
+    letter-spacing:5px;
+    font-size:14px;
+}
+
+.hero h1{
+    font-size:100px;
+    line-height:1;
+
+    margin:25px 0;
+
+    font-family:'Cinzel',serif;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffffff,
+        #d4af37
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+    0 0 40px rgba(212,175,55,.25);
+}
+
+.hero p{
+    color:#ddd;
+    line-height:1.9;
+    margin-bottom:40px;
+    max-width:520px;
+}
+
+.heroButtons{
+    display:flex;
+    gap:20px;
+}
+
+.goldBtn,
+.darkBtn{
+    padding:17px 38px;
+
+    border:none;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    border-radius:10px;
+}
+
+.goldBtn{
+    background:
+    linear-gradient(
+        135deg,
+        #d4af37,
+        #f7e28a
+    );
+
+    color:black;
+    font-weight:bold;
+}
+
+.goldBtn:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 35px rgba(212,175,55,.55);
+}
+
+.darkBtn{
+    background:rgba(255,255,255,.06);
+
+    border:
+    1px solid rgba(255,255,255,.1);
+
+    color:white;
+}
+
+.darkBtn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+/* =========================
+SECTIONS
+========================= */
+
+section{
+    padding:120px 8%;
+}
+
+section h2{
+    font-size:48px;
+    margin-bottom:50px;
+    color:#d4af37;
+    font-family:'Cinzel',serif;
+}
+
+/* =========================
+CHAMPIONS
+========================= */
+
+.championGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.championCard{
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.04);
+
+    border:
+    1px solid rgba(212,175,55,.15);
+
+    transition:.4s;
+}
+
+.championCard img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.championCard:hover img{
+    transform:scale(1.08);
+}
+
+.championCard:hover{
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 40px rgba(212,175,55,.28);
+}
+
+.championInfo{
+    position:absolute;
+    bottom:0;
+    width:100%;
+
+    padding:28px;
+
+    background:
+    linear-gradient(
+        transparent,
+        rgba(0,0,0,.96)
+    );
+}
+
+.championInfo h3{
+    margin-bottom:10px;
+}
+
+/* =========================
+MISSIONS
+========================= */
+
+.missionContainer{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.missionCard{
+    background:rgba(255,255,255,.04);
+
+    border:
+    1px solid rgba(212,175,55,.15);
+
+    padding:35px;
+
+    border-radius:18px;
+
+    transition:.3s;
+
+    backdrop-filter:blur(10px);
+}
+
+.missionCard:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 0 35px rgba(212,175,55,.2);
+}
+
+.missionLevel{
+    display:inline-block;
+
+    color:#d4af37;
+
+    margin-bottom:18px;
+}
+
+.missionCard h3{
+    margin-bottom:15px;
+}
+
+.missionCard p{
+    color:#ccc;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+
+    .championGrid,
+    .missionContainer{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .topbar{
+        padding:20px;
+    }
+
+    .loadingBar{
+        width:90%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+LOADING SCREEN
+========================= -->
+
+<div id="loadingScreen">
+
+    <div class="loadingLogo">
+        NEON LEGENDS
+    </div>
+
+    <div class="loadingBar">
+        <div class="loadingFill" id="loadingFill"></div>
+    </div>
+
+    <div class="loadingText" id="loadingText">
+        LOADING 0%
+    </div>
+
+    <button class="enterBtn" id="enterBtn">
+        開始遊戲
+    </button>
+
+</div>
+
+<!-- =========================
+TOPBAR
+========================= -->
+
+<header class="topbar">
+
+    <div class="logo">
+        NEON LEGENDS
+    </div>
+
+    <nav>
+        <a href="#hero">首頁</a>
+        <a href="#champions">英雄</a>
+        <a href="#missions">任務</a>
+    </nav>
+
+
+</header>
+
+<!-- =========================
+HERO
+========================= -->
+
+<section class="hero" id="hero">
+
+    <div class="heroContent">
+
+        <span class="subtitle">
+            WELCOME TO THE RIFT
+        </span>
+
+        <h1>
+            NEON LEGENDS
+        </h1>
+
+        <p>
+            未來戰場已開啟，
+            進入量子裂谷與敵方勢力展開最終對決。
+        </p>
+
+        <div class="heroButtons">
+
+            <button class="goldBtn">
+                開始對戰
+            </button>
+
+            <button class="darkBtn">
+                觀看預告
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+CHAMPIONS
+========================= -->
+
+<section id="champions">
+
+    <h2>熱門英雄</h2>
+
+    <div class="championGrid">
+
+        <div class="championCard">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRErwxIAs-Ky69F-km40Gx-YMSmw4q0UeHXCw&s">
+
+            <div class="championInfo">
+                <h3>刺客角色</h3>
+                <p>高速突襲型角色</p>
+            </div>
+
+        </div>
+
+        <div class="championCard">
+
+            <img src="https://i0.wp.com/uploads.saigacdn.com/2023/11/leagueoflegends-hwei-abilities-rundown-00.jpg">
+
+            <div class="championInfo">
+                <h3>法師角色</h3>
+                <p>遠程爆發輸出</p>
+            </div>
+
+        </div>
+
+        <div class="championCard">
+
+            <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Malphite_0.jpg">
+
+            <div class="championInfo">
+                <h3>坦克角色</h3>
+                <p>高坦度前排英雄</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+MISSIONS
+========================= -->
+
+<section id="missions">
+
+    <h2>任務系統</h2>
+
+    <div class="missionContainer">
+
+        <div class="missionCard">
+
+            <span class="missionLevel">
+                LV.25
+            </span>
+
+            <h3>銀河裂縫</h3>
+
+            <p>
+                深入戰場核心區域，
+                奪回失落能量源。
+            </p>
+
+            <button class="goldBtn">
+                接受任務
+            </button>
+
+        </div>
+
+        <div class="missionCard">
+
+            <span class="missionLevel">
+                LV.40
+            </span>
+
+            <h3>虛空入侵</h3>
+
+            <p>
+                防守最終基地，
+                阻止敵軍突破防線。
+            </p>
+
+            <button class="goldBtn">
+                接受任務
+            </button>
+
+        </div>
+
+        <div class="missionCard">
+
+            <span class="missionLevel">
+                LV.60
+            </span>
+
+            <h3>終極競技場</h3>
+
+            <p>
+                參與跨星系冠軍戰，
+                成為新的傳奇。
+            </p>
+
+            <button class="goldBtn">
+                接受任務
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* =========================
+LOADING
+========================= */
+
+const fill =
+document.getElementById("loadingFill")
+
+const text =
+document.getElementById("loadingText")
+
+const enterBtn =
+document.getElementById("enterBtn")
+
+const loadingScreen =
+document.getElementById("loadingScreen")
+
+let progress = 0
+
+const timer = setInterval(()=>{
+
+    progress++
+
+    fill.style.width =
+    progress + "%"
+
+    text.innerText =
+    "LOADING " + progress + "%"
+
+    if(progress >= 100){
+
+        clearInterval(timer)
+
+        text.innerText =
+        "SYSTEM READY"
+
+        enterBtn.classList.add("show")
+
+    }
+
+},25)
+
+/* =========================
+ENTER GAME
+========================= */
+
+enterBtn.addEventListener("click",()=>{
+
+    loadingScreen.style.opacity="0"
+
+    loadingScreen.style.pointerEvents="none"
+
+    setTimeout(()=>{
+
+        loadingScreen.style.display="none"
+
+    },1000)
+
+})
+
+</script>
+
+</body>
+</html>
